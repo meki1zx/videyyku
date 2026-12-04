@@ -2,58 +2,58 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090914"><title>VIDEY KU · Video Player</title>
+<meta name="monetag" content="3c1bac0855065e3db298c013c1b9be7f">
+<meta name="theme-color" content="#090711">
+<title>VIDEYY KU — Video</title>
 <style>
-:root{color-scheme:dark;--bg:#090914;--card:#171629;--line:#34334c;--muted:#aaa8c1;--purple:#c4a1ff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;background:radial-gradient(ellipse at top,#281342 0%,var(--bg) 58%);color:#f8f5ff;font:15px/1.5 system-ui,Arial}
-main{width:min(900px,100%)}header{text-align:center;margin:0 0 26px}.brand{font-size:12px;font-weight:800;letter-spacing:.25em;color:#d8b4fe}h1{font-size:clamp(28px,5vw,42px);margin:8px 0}.muted{margin:0;color:var(--muted)}
-.card{padding:clamp(16px,4vw,30px);border:1px solid var(--line);border-radius:25px;background:#171629ed;box-shadow:0 25px 85px #0009}
-.frame{min-height:210px;display:grid;place-items:center;overflow:hidden;background:#050509;border:1px solid #34334c;border-radius:17px}video{display:block;width:100%;max-height:72vh;background:#050509}.placeholder{padding:48px 16px;text-align:center;color:var(--muted)}
-.details{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.filename{font-weight:750;overflow-wrap:anywhere}.code{font:12px ui-monospace,monospace;color:#c4b5fd}.online{color:#86efac;font-size:13px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:12px 17px;border-radius:12px;border:1px solid #51416d;text-decoration:none;color:white;font-weight:700;cursor:pointer;background:#28213c}.btn.primary{background:#5632a3;border-color:#7650c5}.btn.success{background:#176b4a;border-color:#26986a}.btn:active{transform:translateY(1px)}.error{color:#fda4af;text-align:center;padding:20px 4px}footer{text-align:center;color:#77778e;font-size:12px;margin-top:18px}
-</style></head>
-<body><main>
-<header><div class="brand">VIDEY KU</div><h1>Video Player</h1><p class="muted">Private upload · Unique video link</p></header>
-<section class="card">
-<div class="frame" id="frame"><div class="placeholder" id="loading">Memuat video…</div></div>
-<div class="details"><div><div class="filename" id="name">Memuat…</div><div class="code" id="code"></div></div><div class="online" id="online"></div></div>
-<div class="actions" id="actions" hidden>
-<a class="btn success" id="download" href="#" download>⬇ Download Video</a>
-<button class="btn primary" id="copy" type="button">▣ Copy Link</button>
-</div>
-<div class="error" id="error" hidden></div>
-</section><footer>VIDEY KU · Hosted video player</footer></main>
+:root{color-scheme:dark;--bg:#090711;--card:#171426;--line:#302a45;--purple:#713bd1;--muted:#aaa3bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#29113e 0,transparent 42%),var(--bg);color:#f7f4ff;font:16px system-ui,Arial}
+header{position:sticky;top:0;background:#0c0a15eF;backdrop-filter:blur(12px);border-bottom:1px solid #292337;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:17px 20px;display:flex;align-items:center;gap:18px}.brand{font-weight:900;letter-spacing:3px;color:#d9baff;text-decoration:none}.nav input{margin-left:auto;max-width:360px;width:100%;background:#171426;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:white}
+main{max-width:1150px;margin:35px auto;padding:0 20px}.hero{text-align:center;padding:30px 0 24px}.eyebrow{color:#cba5ff;letter-spacing:5px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,52px);margin:10px 0}.hero p{color:var(--muted);margin:0}
+.ad-slot{min-height:0;margin:16px auto;text-align:center;color:#77718a;font-size:11px}.ad-slot:empty{display:none}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 15px}.section-head h2{font-size:22px;margin:0}.tabs button{border:1px solid var(--line);background:#171426;color:#cfc7df;padding:8px 13px;border-radius:9px;margin-left:5px}.tabs button.active{background:var(--purple);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px}.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:white;transition:.18s}.tile:hover{transform:translateY(-3px);border-color:#8652dc}.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#28133e,#08070d);display:grid;place-items:center;color:#d5b8ff;font-size:38px}.tile-body{padding:13px}.tile-title{font-weight:750;overflow-wrap:anywhere}.meta{color:var(--muted);font-size:12px;margin-top:7px}.empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.player-card{max-width:900px;margin:25px auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}.player-card video{display:block;width:100%;max-height:70vh;background:#000;border-radius:15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;text-decoration:none;color:white;font-weight:750;background:#176d50}.btn.secondary{background:#5930a7}.status{color:#b9aeca;text-align:center;padding:25px}
+footer{text-align:center;color:#77718a;padding:35px 15px}
+@media(max-width:560px){.nav{padding:13px}.nav input{max-width:55%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile-body{padding:10px}.player-card{padding:10px}.hero{padding-top:20px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="/">VIDEYY KU</a><input id="search" type="search" placeholder="Cari video..."></div></header>
+<main id="app"><div class="status">Memuat VIDEYY KU...</div></main>
+<footer>VIDEYY KU · Hosted video platform</footer>
 <script>
-const API_BASE="/api";
-const code=decodeURIComponent(location.pathname.split("/").filter(Boolean).pop()||"");
-(async()=>{
- const error=document.getElementById("error"),loading=document.getElementById("loading");
- if(!code||code==="index.html"){loading.hidden=true;error.hidden=false;error.textContent="Kode video tidak ditemukan.";return;}
- document.getElementById("code").textContent="CODE: "+code;
+const API="/api";
+const app=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>{n=Number(n)||0;return n>=1e9?(n/1e9).toFixed(1)+" GB":n>=1e6?(n/1e6).toFixed(1)+" MB":(n/1e3).toFixed(0)+" KB"};
+function codeFromPath(){return decodeURIComponent(location.pathname.split("/").filter(Boolean)[0]||"")}
+async function loadHome(q=""){
+ app.innerHTML=`<section class="hero"><div class="eyebrow">WELCOME TO</div><h1>Temukan video pilihanmu</h1><p>Rekomendasi video terbaru dan paling populer.</p></section>
+ <div class="ad-slot" id="home-ad"></div>
+ <div class="section-head"><h2>🔥 Rekomendasi untukmu</h2><div class="tabs"><button id="trend" class="active">Trending</button><button id="latest">Terbaru</button></div></div>
+ <div id="grid" class="grid"><div class="status">Memuat video...</div></div>`;
+ const grid=document.getElementById("grid");
+ async function fetchList(sort){try{const r=await fetch(`${API}/videos?sort=${sort}&q=${encodeURIComponent(q)}`);if(!r.ok)throw Error("API "+r.status);const d=await r.json();grid.innerHTML=d.videos.length?d.videos.map(v=>`<a class="tile" href="/${encodeURIComponent(v.code)}"><div class="thumb">▶</div><div class="tile-body"><div class="tile-title">${esc(v.title)}</div><div class="meta">${Number(v.views)||0} views · ${fmt(v.size)}</div></div></a>`).join(""):`<div class="empty">Belum ada video yang cocok.</div>`;}catch(e){grid.innerHTML=`<div class="empty">Gagal memuat video: ${esc(e.message)}</div>`;}}
+ document.getElementById("trend").onclick=()=>{document.getElementById("trend").classList.add("active");document.getElementById("latest").classList.remove("active");fetchList("trending")};
+ document.getElementById("latest").onclick=()=>{document.getElementById("latest").classList.add("active");document.getElementById("trend").classList.remove("active");fetchList("latest")};
+ await fetchList("trending");
+}
+async function loadPlayer(code){
+ app.innerHTML='<div class="status">Memuat video...</div>';
  try{
-  const response=await fetch(`${API_BASE}/videos/${encodeURIComponent(code)}`);
-  if(!response.ok)throw new Error(response.status===404?"Video tidak ditemukan atau sudah dihapus.":"API panel tidak dapat dihubungi.");
-  const data=await response.json();
-  const player=document.createElement("video");
-  document.getElementById("name").textContent=data.name||"Video";
-  document.getElementById("online").textContent="● ONLINE";
-  player.controls=true;player.playsInline=true;player.preload="metadata";
-  player.src=`${API_BASE}/videos/${encodeURIComponent(code)}/stream`;
-  player.onerror=()=>{error.hidden=false;error.textContent="Video gagal diputar. Periksa format video atau koneksi."};
-  document.getElementById("frame").replaceChildren(player);
-  const download=document.getElementById("download");
-  download.href=`${API_BASE}/videos/${encodeURIComponent(code)}/download`;
-  download.setAttribute("download",data.name||"video");
-  document.getElementById("actions").hidden=false;
-  document.getElementById("copy").addEventListener("click",async()=>{
-    const button=document.getElementById("copy");
-    try{await navigator.clipboard.writeText(location.href);button.textContent="✓ Link Tersalin";}
-    catch{button.textContent="Salin gagal";}
-    setTimeout(()=>button.textContent="▣ Copy Link",1800);
-  });
- }catch(e){
-  loading.hidden=true;error.hidden=false;error.textContent=e.message||"Terjadi kesalahan.";
-  document.getElementById("name").textContent="Video tidak tersedia";
- }
-})();
-</script></body></html>
+  const r=await fetch(`${API}/videos/${encodeURIComponent(code)}`);if(!r.ok)throw Error("Video tidak ditemukan");
+  const d=await r.json(),v=d.video;
+  app.innerHTML=`<section class="hero"><div class="eyebrow">VIDEYY KU</div><h1>Video Player</h1><p>Private upload · Unique video link</p></section>
+   <div class="ad-slot" id="player-ad-top"></div>
+   <section class="player-card"><video controls playsinline preload="metadata" src="${API}/videos/${encodeURIComponent(code)}/stream"></video>
+   <div class="actions"><a class="btn" href="${API}/videos/${encodeURIComponent(code)}/download">↓ Download Video</a><button class="btn secondary" id="copy">▣ Copy Link</button></div></section>
+   <div class="ad-slot" id="player-ad-bottom"></div>`;
+  document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);document.getElementById("copy").textContent="✓ Copied"}catch{prompt("Copy link:",location.href)}};
+ }catch(e){app.innerHTML=`<div class="status">${esc(e.message)}<p><a class="btn secondary" href="/">Kembali ke beranda</a></p></div>`}
+}
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter"){if(location.pathname!=="/")location.href="/?q="+encodeURIComponent(e.target.value);else loadHome(e.target.value)}});
+if(codeFromPath())loadPlayer(codeFromPath());else loadHome(new URLSearchParams(location.search).get("q")||"");
+</script>
+</body></html>
