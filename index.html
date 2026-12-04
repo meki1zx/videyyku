@@ -4,6 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="monetag" content="3c1bac0855065e3db298c013c1b9be7f">
 <meta name="theme-color" content="#090711">
+<!-- Monetag ad tags supplied by the site owner -->
+<script src="https://quge5.com/88/tag.min.js" data-zone="320129" async data-cfasync="false"></script>
+<script>(function(){var s=document.createElement('script');s.dataset.zone='12416233';s.src='https://al5sm.com/tag.min.js';s.async=true;s.setAttribute('data-cfasync','false');document.head.appendChild(s);})();</script>
+<script src="https://5gvci.com/act/files/tag.min.js?z=12416235" data-cfasync="false" async></script>
+
 <title>VIDEYY KU — Video</title>
 <style>
 :root{color-scheme:dark;--bg:#090711;--card:#171426;--line:#302a45;--purple:#713bd1;--muted:#aaa3bf}
@@ -31,7 +36,7 @@ const fmt=n=>{n=Number(n)||0;return n>=1e9?(n/1e9).toFixed(1)+" GB":n>=1e6?(n/1e
 function codeFromPath(){return decodeURIComponent(location.pathname.split("/").filter(Boolean)[0]||"")}
 async function loadHome(q=""){
  app.innerHTML=`<section class="hero"><div class="eyebrow">WELCOME TO</div><h1>Temukan video pilihanmu</h1><p>Rekomendasi video terbaru dan paling populer.</p></section>
- <div class="ad-slot" id="home-ad"></div>
+ <div class="ad-slot" id="home-ad"><a class="btn secondary" href="https://uplcm.com/4/12416237" target="_blank" rel="sponsored noopener noreferrer">Sponsored · Buka iklan</a></div>
  <div class="section-head"><h2>🔥 Rekomendasi untukmu</h2><div class="tabs"><button id="trend" class="active">Trending</button><button id="latest">Terbaru</button></div></div>
  <div id="grid" class="grid"><div class="status">Memuat video...</div></div>`;
  const grid=document.getElementById("grid");
@@ -46,10 +51,10 @@ async function loadPlayer(code){
   const r=await fetch(`${API}/videos/${encodeURIComponent(code)}`);if(!r.ok)throw Error("Video tidak ditemukan");
   const d=await r.json(),v=d.video;
   app.innerHTML=`<section class="hero"><div class="eyebrow">VIDEYY KU</div><h1>Video Player</h1><p>Private upload · Unique video link</p></section>
-   <div class="ad-slot" id="player-ad-top"></div>
+   <div class="ad-slot" id="player-ad-top"><a class="btn secondary" href="https://uplcm.com/4/12416237" target="_blank" rel="sponsored noopener noreferrer">Sponsored · Buka iklan</a></div>
    <section class="player-card"><video controls playsinline preload="metadata" src="${API}/videos/${encodeURIComponent(code)}/stream"></video>
    <div class="actions"><a class="btn" href="${API}/videos/${encodeURIComponent(code)}/download">↓ Download Video</a><button class="btn secondary" id="copy">▣ Copy Link</button></div></section>
-   <div class="ad-slot" id="player-ad-bottom"></div>`;
+   <div class="ad-slot" id="player-ad-bottom"><a class="btn secondary" href="https://uplcm.com/4/12416237" target="_blank" rel="sponsored noopener noreferrer">Sponsored · Buka iklan</a></div>`;
   document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);document.getElementById("copy").textContent="✓ Copied"}catch{prompt("Copy link:",location.href)}};
  }catch(e){app.innerHTML=`<div class="status">${esc(e.message)}<p><a class="btn secondary" href="/">Kembali ke beranda</a></p></div>`}
 }
