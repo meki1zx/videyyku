@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090914"><title>VIDEY KU</title>
+<style>
+:root{color-scheme:dark;--bg:#090914;--card:#151528;--line:#30304b;--purple:#a855f7;--muted:#a4a4bd}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;background:radial-gradient(ellipse at top,#291344 0%,var(--bg) 58%);color:#f8f5ff;font:15px/1.5 system-ui,Arial}
+main{width:min(920px,100%)}header{text-align:center;margin-bottom:24px}.brand{font-size:12px;font-weight:800;letter-spacing:.24em;color:#d8b4fe}h1{font-size:clamp(28px,5vw,42px);margin:8px 0}.muted{color:var(--muted);margin:0}
+.card{padding:clamp(16px,4vw,30px);border:1px solid var(--line);border-radius:24px;background:#151528ed;box-shadow:0 25px 80px #0008}
+.frame{background:#050509;border:1px solid #34344d;border-radius:16px;overflow:hidden;min-height:200px;display:grid;place-items:center}video{display:block;width:100%;max-height:72vh;background:#050509}.placeholder{padding:50px 16px;text-align:center;color:var(--muted)}
+.details{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.filename{font-weight:700;overflow-wrap:anywhere}.code{font:12px ui-monospace,monospace;color:#c4b5fd}.online{color:#86efac;font-size:13px}.error{color:#fca5a5;text-align:center;padding:20px 4px}footer{text-align:center;color:#77778e;font-size:12px;margin-top:18px}
+</style></head>
+<body><main>
+<header><div class="brand">VIDEY KU</div><h1>Video Player</h1><p class="muted">Private upload · Unique video link</p></header>
+<section class="card">
+<div class="frame" id="frame"><div class="placeholder" id="loading">Memuat video…</div></div>
+<div class="details"><div><div class="filename" id="name">Memuat…</div><div class="code" id="code"></div></div><div class="online" id="online"></div></div>
+<div class="error" id="error" hidden></div>
+</section><footer>VIDEY KU · Hosted video player</footer></main>
+<script>
+const API_BASE="http://lunaris-node-free.hostkita.xyz:21232".replace(/\/+$/,""); // Ganti ke URL publik API panel.
+const code=decodeURIComponent(location.pathname.split("/").filter(Boolean).pop()||"");
+(async()=>{
+ const error=document.getElementById("error"),loading=document.getElementById("loading");
+ if(!code||code==="index.html"){loading.hidden=true;error.hidden=false;error.textContent="Kode video tidak ditemukan.";return;}
+ document.getElementById("code").textContent="CODE: "+code;
+ try{
+  const r=await fetch(`${API_BASE}/api/videos/${encodeURIComponent(code)}`);
+  if(!r.ok)throw new Error(r.status===404?"Video tidak ditemukan.":"API panel tidak dapat dihubungi.");
+  const data=await r.json(),video=document.createElement("video");
+  document.getElementById("name").textContent=data.name||"Video";
+  document.getElementById("online").textContent="● ONLINE";
+  video.controls=true;video.playsInline=true;video.preload="metadata";video.src=API_BASE+data.streamUrl;
+  video.onerror=()=>{error.hidden=false;error.textContent="Video gagal diputar. Periksa format atau koneksi."};
+  document.getElementById("frame").replaceChildren(video);
+ }catch(e){loading.hidden=true;error.hidden=false;error.textContent=e.message||"Terjadi kesalahan.";document.getElementById("name").textContent="Video tidak tersedia";}
+})();
+</script></body></html>
